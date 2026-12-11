@@ -50,8 +50,8 @@ Deshabilita para el usuario `0` (`pm disable-user --user 0`) apps y servicios pr
 
 #### ¿Hace falta instalar CleanYourTV?
 - **No es obligatorio** para que funcione el ajuste de vídeo, búfer y red en Nuvio, **pero sí muy recomendable**: el launcher oficial de Google TV (`com.google.android.apps.tv.launcherx`) consume bastante RAM con banners y recomendaciones en segundo plano.
-- **CleanYourTV** (`com.gathin.tvhome`, disponible en https://github.com/Gathin23/cleanyourtv) es un launcher limpio y mucho más ligero pensado para ahorrar memoria en estos 2 GB de RAM.
-- **Importante:** si decides ponerlo, instálalo y fíjalo primero como launcher predeterminado (o pasa `-IncludeLauncherDebloat` al script solo cuando ya esté instalado); nunca deshabilites `com.google.android.apps.tv.launcherx` sin tener otro launcher funcionando.
+- **CleanYourTV** (`com.gathin.tvhome`, https://github.com/Gathin23/cleanyourtv) es un launcher limpio y ligero (~572 KB) pensado para ahorrar memoria en estos 2 GB de RAM. No se descarga de Play Store: se compila e instala desde su repo (`launcher/build-and-install.ps1` en Windows o `launcher/build-and-install.sh` en macOS/Linux con JDK 17–22 y Android SDK 34, o bien con Docker mediante `tools/docker-build.sh`).
+- **Con el prompt de IA (`PROMPT_ANTIGRAVITY.md`):** tu IA comprueba si `com.gathin.tvhome` ya está instalado y, si le dices que quieres ponerlo, clona su repo y lo compila/instala automáticamente por ADB antes de deshabilitar `com.google.android.apps.tv.launcherx`. Si ejecutas el script ADB manual (`-IncludeLauncherDebloat`), instálalo antes para no deshabilitar el launcher de Google TV sin reemplazo.
 
 ### 2. Sistema, pantalla y agilidad (ADB)
 | Ajuste | Valor | Motivo |
@@ -155,8 +155,8 @@ Disables bloatware and background telemetry packages for user `0` (`pm disable-u
 
 ##### Do I need to install CleanYourTV?
 - **Not mandatory** for Nuvio video, buffer, and network tuning to work, **but strongly recommended**: the stock Google TV launcher (`com.google.android.apps.tv.launcherx`) consumes significant RAM with background banners and recommendations.
-- **CleanYourTV** (`com.gathin.tvhome`, available at https://github.com/Gathin23/cleanyourtv) is a clean, lightweight launcher that frees memory on this 2 GB RAM box.
-- **Important:** if you choose to use it, install it and set it as default launcher first (or pass `-IncludeLauncherDebloat` only after installing it); never disable `com.google.android.apps.tv.launcherx` without another working launcher installed.
+- **CleanYourTV** (`com.gathin.tvhome`, https://github.com/Gathin23/cleanyourtv) is a clean, lightweight launcher (~572 KB) that frees memory on this 2 GB RAM box. It is not on the Play Store—it builds and installs from source via its repo (`launcher/build-and-install.ps1` on Windows or `launcher/build-and-install.sh` on macOS/Linux using JDK 17–22 + Android SDK 34, or via Docker with `tools/docker-build.sh`).
+- **Using the AI prompt (`PROMPT_ANTIGRAVITY.md`):** your AI checks whether `com.gathin.tvhome` is already installed and, if you say yes, clones CleanYourTV and builds/installs it over ADB before disabling `com.google.android.apps.tv.launcherx`. If running the manual ADB script (`-IncludeLauncherDebloat`), install CleanYourTV first so you never disable Google TV's launcher without a replacement.
 
 #### 2. System, Display & UI Speed (ADB)
 | Setting | Value | Reason |
