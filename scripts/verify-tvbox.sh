@@ -32,7 +32,8 @@ for pair in \
   "secure match_content_frame_rate" \
   "secure screensaver_enabled" \
   "system screen_off_timeout" \
-  "secure sleep_timeout"; do
+  "secure sleep_timeout" \
+  "global nuvio_tvbox_config_version"; do
   val="$(adb -s "${TARGET}" shell "settings get ${pair}" | tr -d '\r')"
   printf "  %-44s = %s\n" "${pair}" "${val}"
 done
