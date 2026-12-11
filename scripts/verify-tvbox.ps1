@@ -42,7 +42,8 @@ $keys = @(
     "secure match_content_frame_rate",
     "secure screensaver_enabled",
     "system screen_off_timeout",
-    "secure sleep_timeout"
+    "secure sleep_timeout",
+    "global nuvio_tvbox_config_version"
 )
 foreach ($k in $keys) {
     $val = (& $AdbPath -s $target shell "settings get $k").Trim()
