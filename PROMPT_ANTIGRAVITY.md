@@ -1,4 +1,6 @@
-# Prompt listo para copiar y pegar en Antigravity
+# Prompts listos para copiar y pegar en Antigravity / Copy-Paste Antigravity Prompts
+
+🇪🇸 **Español** | 🇬🇧 [English prompt below](#english-prompt)
 
 Copia todo el bloque siguiente y pégalo en tu sesión de Antigravity:
 
@@ -100,4 +102,111 @@ Guíame por la interfaz (o abre Nuvio por ADB y ve revisando con capturas de pan
 Cuando termines todo:
 1. Comprueba con ADB todos los `settings` aplicados, la lista blanca de `deviceidle`, las restricciones `appops` y la memoria libre (`free -m` / `dumpsys meminfo`).
 2. Pídeme poner una película pesada en 4K en Nuvio y revisa `logcat` unos segundos para confirmar `mActiveRenderFrameRate` acorde al vídeo (p. ej. 23.976 Hz), ausencia de eventos `Davey!` / GC largos y reproducción fluida sin buffering.
+```
+
+---
+
+<a id="english-prompt"></a>
+## 🇬🇧 English Prompt
+
+Copy the entire block below and paste it into your Antigravity session:
+
+```text
+I have a Xiaomi TV Box S 3rd Gen (model MiTV-AFMU0, Android 14, 2 GB RAM) on my local network with Network Debugging / ADB enabled, and the Nuvio app (com.nuvio.tv) installed.
+
+Please apply this exact system, memory, display, network, and playback optimization tailored specifically for this 2 GB RAM model. Before running anything over ADB, ask me for my TV Box local IP address (connect with `<IP>:5555` and tell me to accept the on-screen RSA prompt if shown) and verify that `ro.product.model` is `MiTV-AFMU0`.
+
+### 1. Safe Debloat (disable Xiaomi bloatware and telemetry)
+Disable for user `0` (`pm disable-user --user 0 <package>`) these unnecessary Xiaomi/Google packages that waste RAM and background resources (only if installed on the device):
+- `com.mitv.videoplayer`
+- `com.xiaomi.mitv.mediaexplorer`
+- `com.xiaomi.tvqs.overseas.y24`
+- `com.android.adservices.api`
+- `com.xiaomi.mitv.smartshare`
+- `com.xiaomi.wfdsinkhelperservice`
+- `com.xiaomi.mi_connect_service`
+- `com.google.android.marvin.talkback`
+- `com.google.android.tungsten.setupwraith`
+- `com.xm.webcontent`
+- `com.xiaomi.mimusic2`
+- `com.mitv.gallery`
+- `com.xiaomi.statistic`
+- `com.android.printspooler`
+- `com.android.ondevicepersonalization.services`
+- `android.autoinstalls.config.soc.amlogic`
+- `com.google.android.syncadapters.calendar`
+- `com.mitv.tvhome.oemtab`
+- `com.mitv.tvhome.michannel`
+- `com.android.federatedcompute.services`
+- `com.android.tv.feedbackconsent`
+- `com.miui.tv.analytics`
+- `com.google.android.feedback`
+- `com.google.android.play.games`
+- `com.mitv.tvhome.atv`
+- `com.mitv.tvhome.mitvplus`
+
+*(Optional, strongly recommended — Lightweight CleanYourTV Launcher):* Ask me first if I want to replace the stock Google TV launcher (which uses significant RAM on ads and recommendations) with **CleanYourTV** (`com.gathin.tvhome`, https://github.com/Gathin23/cleanyourtv). It is not mandatory for smooth Nuvio playback, but it helps free RAM on this 2 GB model. If I say yes, verify first that `com.gathin.tvhome` is installed (if not, help me download and install it via ADB), set it as the default Home launcher (`com.gathin.tvhome/.MainActivity`), enable its accessibility services (`com.gathin.tvhome/.InputKeyService:com.gathin.tvhome/.HomeKeyService`), and **only afterward** disable `com.google.android.apps.tv.launcherx` (never before confirming the replacement launcher works).
+
+### 2. System, Display, Animation & Network Settings (via ADB)
+Apply these exact settings:
+- **Private DNS (optional):** ask me first whether I want to set `settings put global private_dns_mode hostname` and `settings put global private_dns_specifier lite.xdp.es` or keep my current DNS.
+- **Snappier 0.5x animations:**
+  - `settings put global window_animation_scale 0.5`
+  - `settings put global transition_animation_scale 0.5`
+  - `settings put global animator_duration_scale 0.5`
+- **Stop background Wi-Fi scans (without breaking SSID display in launchers):**
+  - `settings put global wifi_scan_always_enabled 0`
+  - `settings put global wifi_networks_available_notification_on 0`
+  - `settings put secure location_mode 3` (keep at `3` so launchers display the actual Wi-Fi SSID instead of generic "Wi-Fi").
+- **Navigation sounds:** keep `settings put system sound_effects_enabled 1` (ask me if I prefer disabling it).
+- **HDR & Frame Rate (essential to avoid stutter and washed-out colors):**
+  - `settings put global hdr_conversion_mode 1` (matches content dynamic range / Passthrough).
+  - `settings put secure match_content_frame_rate 2`
+- **Power & Screensaver:**
+  - `settings put secure screensaver_enabled 0`
+  - `settings put system screen_off_timeout 1800000` (30 min)
+  - `settings put secure sleep_timeout 3600000` (60 min)
+
+### 3. RAM Relief & Priority for Nuvio (`com.nuvio.tv`)
+Since this TV Box only has ~1917 MB total RAM, protect Nuvio and restrict heavy background apps:
+1. Whitelist `com.nuvio.tv` from Doze and allow background execution:
+   - `dumpsys deviceidle whitelist +com.nuvio.tv`
+   - `cmd appops set com.nuvio.tv RUN_IN_BACKGROUND allow`
+   - `cmd appops set com.nuvio.tv RUN_ANY_IN_BACKGROUND allow`
+2. If any of these apps are installed, restrict their background execution (`RUN_IN_BACKGROUND ignore`, `RUN_ANY_IN_BACKGROUND ignore`) and force-stop them (`am force-stop`):
+   - `com.google.android.youtube.tv` (also prevents `youtube.tv.recommendations`)
+   - `com.spotify.tv.android`
+   - `com.amazon.amazonvideo.livingroom` (Prime Video)
+
+### 4. Exact Nuvio (`com.nuvio.tv`) Settings for Smooth 4K Remux Playback (up to ~150 GB; tested smoothly with 120 GB files)
+Guide me through the UI (or open Nuvio over ADB and verify with screenshots if helpful) to configure **Settings > Playback** (`Configuración > Reproducción`) as follows:
+- **Video:**
+  - Frame rate matching (`Ajuste de frecuencia de fotogramas`): **Start/Stop** (`Al iniciar/parar`)
+  - Resolution matching (`Coincidencia de resolución`): **OFF**
+  - Dolby Vision handling (`Gestión de Dolby Vision`): **Auto (recommended)** (`Automático (recomendado)`)
+- **Buffer & Network:**
+  - ExoPlayer native memory (`Memoria nativa de ExoPlayer`): **ON**
+  - Custom playback buffers (`Búferes de reproducción personalizados`): **ON**
+  - Minimum buffer (`Duración mínima del búfer`): **15s**
+  - Maximum buffer (`Duración máxima del búfer`): **35s**
+  - Initial buffer (`Búfer inicial`): **5s**
+  - Buffer after rebuffer (`Búfer tras un corte`): **5s**
+  - Back buffer (`Duración del búfer de retroceso`): **0s**
+  - Managed memory budget (`Presupuesto de memoria gestionado`): **ON**
+  - Target buffer size (`Tamaño del búfer objetivo`): **150 MB (134+16 MB)** *(VERY IMPORTANT: do NOT raise this to 200 MB because on this 2 GB RAM Xiaomi box Nuvio's safe low-RAM ceiling is ~174 MB; exceeding it causes long Android GC pauses and visual micro-stutters).*
+  - Allow larger target buffer (`Permitir búfer objetivo mayor`): **OFF**
+  - VOD disk cache (`Caché de disco VOD`): **OFF**
+  - Custom network (`Red personalizada`): **ON**
+  - Parallel connections (`Conexiones paralelas`): **ON**
+  - Connection count (`Número de conexiones`): **2**
+  - Chunk size (`Tamaño de fragmento`): **4 MB**
+
+### 5. Network Best Practices (TV Box check only)
+- Check `dumpsys wifi` to see which band the `aml_w2` chip is connected on. If it is on 2.4 GHz (or a mixed 2.4/5 GHz / MLO SSID that risks falling back to 2.4 GHz), warn me so I can connect it to a dedicated 5 GHz SSID and forget 2.4 GHz networks on the box.
+- If I use **TorBox**, remind me that after running the speed test from my TorBox account, I should directly select whichever server gives me the best results.
+
+### 6. Final Verification
+Once everything is applied:
+1. Check via ADB all applied `settings`, the `deviceidle` whitelist, `appops` restrictions, and free memory (`free -m` / `dumpsys meminfo`).
+2. Ask me to play a heavy 4K movie in Nuvio and inspect `logcat` for a few seconds to confirm `mActiveRenderFrameRate` matches the video (e.g., 23.976 Hz), zero `Davey!` / long GC freezes, and smooth playback with no buffering.
 ```
