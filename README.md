@@ -59,9 +59,10 @@ Puedes consultar el historial de cambios por versión en [`CHANGELOG.md`](./CHAN
 
 ---
 
-## Consejos extra (Wi-Fi y TorBox)
+## Consejos extra (Wi-Fi, Dolby Vision y TorBox)
 - **Wi-Fi 5 GHz:** Si en casa tienes dos redes Wi-Fi (una normal y otra `5G` / `Plus`), conecta el TV Box **solo a la de 5 GHz** y dale a *"Olvidar red"* en la normal de 2.4 GHz para que nunca baje de velocidad.
 - **Velocidad máxima normal (~200–300 Mbps):** Aunque tengas fibra de 1 GB o 2 GB, este Xiaomi tiene el Wi-Fi conectado internamente por USB 2.0, así que es completamente normal que los tests marquen ~200–290 Mbps (sobra para películas de 120–150 GB sin cortes).
+- **¿Y si tu tele NO tiene Dolby Vision?** Déjalo igualmente en **Automático (recomendado)** dentro de Nuvio (no lo quites): el Xiaomi respeta lo que admite tu tele por HDMI y evita que algunas pelis Dolby Vision (Perfil 5) se vean moradas y verdes. Si prefieres curarte en salud, elige enlaces **HDR10 / HDR** antes que **DV** puro (y si una barra de sonido en medio engaña a la tele, desmarca Dolby Vision en *Ajustes → Pantalla y sonido → Ajustes avanzados de la pantalla → Selección de formato → Manual*).
 - **Si usas TorBox:** Cuando hagas el test de velocidad desde tu cuenta, pon directamente el servidor que mejores datos te dé.
 
 ---
@@ -163,9 +164,10 @@ https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
 
 See version history in [`CHANGELOG.md`](./CHANGELOG.md#english-changelog).
 
-### Extra Tips (Wi-Fi & TorBox)
+### Extra Tips (Wi-Fi, Dolby Vision & TorBox)
 - **5 GHz Wi-Fi:** If your router has separate 2.4 GHz and 5 GHz networks, connect the TV Box **only to 5 GHz** and "Forget" the 2.4 GHz network so it never drops speed.
 - **Normal max speed (~200–300 Mbps):** Even on 1 Gbps or 2 Gbps fiber, Xiaomi wired this box's Wi-Fi chip over an internal USB 2.0 bus, so ~200–290 Mbps in speed tests is completely normal and more than double what 120–150 GB Remuxes need.
+- **What if your TV does NOT support Dolby Vision?** Still keep Nuvio's Dolby Vision handling on **Auto (recommended)**: the Xiaomi checks your TV over HDMI and prevents purple/green colors on Dolby Vision Profile 5 files. To be extra safe, pick **HDR10 / HDR** links over **DV-only** links (or if a soundbar passes wrong HDMI capabilities, uncheck Dolby Vision under *Settings → Display & Sound → Advanced display settings → Format selection → Manual*).
 - **TorBox:** When you run the speed test from your TorBox account, directly select whichever server gives you the best results.
 
 <details>
