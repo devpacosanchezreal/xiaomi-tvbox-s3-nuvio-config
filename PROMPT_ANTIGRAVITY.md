@@ -16,7 +16,7 @@ IMPORTANTE: No soy informático. Haz todo tú de forma automática siempre que t
    - Si ves que este TV Box **ya tiene todo o parte aplicado** (por ejemplo si el usuario te pide *"aplica solo lo nuevo"*), dime en lenguaje sencillo qué ya está listo y **aplica únicamente lo que falte o haya cambiado** según el `CHANGELOG.md` (no reinstales CleanYourTV si ya está, no repitas ajustes iguales ni me hagas tocar Nuvio si no hubo cambios en Nuvio desde mi versión).
 3. Si es la primera vez (o falta configurarlo), hazme estas 4 preguntas rápidas antes de empezar:
    - ¿Quieres quitar la pantalla de inicio con anuncios de Google TV y poner el menú limpio y ligero **CleanYourTV**? (Dime que no es obligatorio para que Nuvio vaya bien, pero sí muy recomendable para ahorrar memoria en este aparato de 2 GB).
-   - ¿Tu tele soporta bien Dolby Vision moderno, o prefieres desactivarlo (recomendado si la tele no tiene Dolby Vision o es una tele antigua —ej. LG antigua— donde el vídeo va raro o poco fluido)?
+   - ¿Tu tele soporta bien Dolby Vision moderno, o prefieres desactivarlo **dentro de Nuvio** (recomendado si la tele no tiene Dolby Vision o es antigua —ej. LG antigua— donde el vídeo va raro o poco fluido, dejando el TV Box en automático)?
    - ¿Quieres activar un DNS privado para bloquear publicidad básica (`lite.xdp.es`) o dejar el tuyo?
    - ¿Quieres mantener los soniditos del mando al moverte por los menús (`1`) o quitarlos (`0`)?
 
@@ -89,7 +89,7 @@ Abre Nuvio (si hace falta, ayúdame viendo capturas por ADB o dándome los pasos
 - **Vídeo:**
   - `Ajuste de frecuencia de fotogramas`: **Al iniciar/parar**
   - `Coincidencia de resolución`: **OFF**
-  - `Gestión de Dolby Vision`: **Automático (recomendado)** si mi tele soporta bien Dolby Vision moderno. *(Si te dije que mi tele no tiene Dolby Vision o que es antigua y va rara/poco fluida: indícame en 2 líneas cómo desmarcar **Dolby Vision** en el TV Box en `Ajustes > Pantalla y sonido > Ajustes avanzados de la pantalla > Selección de formato > Manual` para que todo salga fluido en **HDR10**, y recuérdame elegir enlaces **HDR10 / HDR** o `DV + HDR10` evitando enlaces de solo `DV` puro para no ver colores morados/verdes).*
+  - `Gestión de Dolby Vision`: **Automático (recomendado)** si mi tele soporta bien Dolby Vision moderno. *(Si te dije que mi tele no tiene Dolby Vision o es antigua y va rara/poco fluida: deja los ajustes de pantalla del TV Box en **Automático** sin tocarlos, pero **dentro de Nuvio** en `Gestión de Dolby Vision` desactiva Dolby Vision / activa el fallback a HEVC-HDR10 para que salga todo fluido en **HDR10**, y recuérdame elegir enlaces **HDR10 / HDR** o `DV + HDR10` evitando enlaces de solo `DV` puro para no ver colores morados/verdes).*
 - **Búfer & Red:**
   - `Memoria nativa de ExoPlayer`: **ON**
   - `Búferes de reproducción personalizados`: **ON**
@@ -134,7 +134,7 @@ IMPORTANT: I am not technical. Automate everything yourself whenever you have te
    - If part or all of this setup is **already applied** (or I asked to apply only new updates), tell me clearly what is already configured and **apply ONLY missing or new items** from `CHANGELOG.md` (do not rebuild/reinstall CleanYourTV if already installed, do not repeat matching settings, and skip Nuvio menus if nothing in Nuvio changed since my version).
 3. If this is a first-time setup (or items are missing), ask me these 4 quick questions first:
    - Do you want to replace the ad-heavy Google TV home screen with the clean, lightweight **CleanYourTV** launcher? (Tell me it is optional for Nuvio, but strongly recommended to save RAM on this 2 GB device).
-   - Does your TV handle modern Dolby Vision smoothly, or should we disable Dolby Vision because your TV lacks it or is an older model (e.g., older LG) where video looks weird/stuttery?
+   - Does your TV handle modern Dolby Vision smoothly, or should we disable Dolby Vision **inside Nuvio** (while leaving the TV Box on Automatic) because your TV lacks it or is an older model (e.g., older LG) where video looks weird/stuttery?
    - Do you want to enable basic ad-blocking via Private DNS (`lite.xdp.es`), or leave DNS unchanged?
    - Do you want to keep remote click sounds (`1`) or mute them (`0`)?
 
@@ -207,7 +207,7 @@ Open Nuvio (help me with ADB screenshots or clear step-by-step menu instructions
 - **Video:**
   - Frame rate matching (`Ajuste de frecuencia de fotogramas`): **Start/Stop** (`Al iniciar/parar`)
   - Resolution matching (`Coincidencia de resolución`): **OFF**
-  - Dolby Vision handling (`Gestión de Dolby Vision`): **Auto (recommended)** (`Automático (recomendado)`) if my TV supports modern Dolby Vision cleanly. *(If I told you my TV lacks Dolby Vision or is older and looks weird/choppy: walk me through unchecking **Dolby Vision** under `Settings > Display & Sound > Advanced display settings > Format selection > Manual` on the TV Box so everything plays smoothly in **HDR10**, and remind me to pick **HDR10 / HDR** or hybrid `DV + HDR10` links instead of `DV-only` links to avoid purple/green colors).*
+  - Dolby Vision handling (`Gestión de Dolby Vision`): **Auto (recommended)** (`Automático (recomendado)`) if my TV supports modern Dolby Vision cleanly. *(If I told you my TV lacks Dolby Vision or is older and looks weird/choppy: leave the Xiaomi TV Box display setting on **Automatic**, and **inside Nuvio** under `Gestión de Dolby Vision` disable Dolby Vision / switch to HEVC-HDR10 fallback so everything plays smoothly in **HDR10**, and remind me to pick **HDR10 / HDR** or hybrid `DV + HDR10` links instead of `DV-only` links to avoid purple/green colors).*
 - **Buffer & Network:**
   - ExoPlayer native memory (`Memoria nativa de ExoPlayer`): **ON**
   - Custom playback buffers (`Búferes de reproducción personalizados`): **ON**
