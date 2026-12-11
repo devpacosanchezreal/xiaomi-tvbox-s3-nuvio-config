@@ -7,7 +7,7 @@ Copia este bloque y pégalo en **Antigravity** o en cualquier otra IA (**Claude 
 ```text
 Tengo un Xiaomi TV Box S 3rd Gen (modelo MiTV-AFMU0, Android 14, 2 GB de RAM) en mi red Wi-Fi con Depuración por USB / red activada y la app Nuvio (com.nuvio.tv) instalada.
 
-IMPORTANTE: No soy informático. Haz todo tú de forma automática siempre que tengas acceso a terminal (incluyendo instalar `adb`, `git`, `JDK 17` o `Android SDK 34` si hicieran falta, sin pedirme que instale cosas raras a mano), explícame todo en lenguaje muy sencillo y pregúntame solo lo imprescindible. Si no tienes acceso a terminal, dame los comandos exactos uno a uno de forma muy clara.
+IMPORTANTE (Control remoto completo sin esfuerzo): No soy informático. Siempre que tengas acceso a terminal, encárgate de TODO por control remoto completo sobre mi TV Box y dentro de Nuvio usando ADB (`input keyevent` 19=Arriba, 20=Abajo, 21=Izquierda, 22=Derecha, 23=OK, 4=Atrás, 3=Home + capturas con `adb exec-out screencap -p` para ver dónde está el cursor) e instala automáticamente lo que falte en el PC (`adb`, `git`, `JDK 17` o `Android SDK 34`), sin pedirme hacer nada técnico ni usar el mando físico salvo pulsar "Permitir" en el aviso inicial. Explícame todo en lenguaje sencillo. *(Solo si eres un chat sin terminal, dame los pasos exactos uno a uno).*
 
 ### Paso 0 — Conexión, detección de cambios previos y 4 preguntas rápidas
 1. Pídeme la IP de mi TV Box (y si no sé mirarla, explícame en 2 líneas cómo verla en `Ajustes > Red e Internet`, o búscala tú en la red local escaneando el puerto `5555`). Conecta con `adb connect <IP>:5555`, dime que acepte el aviso en pantalla de la tele y comprueba que `ro.product.model` sea `MiTV-AFMU0`.
@@ -84,8 +84,8 @@ Aplica estos ajustes exactamente:
    - `com.spotify.tv.android`
    - `com.amazon.amazonvideo.livingroom`
 
-### 4. Configurar Nuvio para 4K Remux (hasta ~150 GB; probado con 120 GB sin cortes)
-Abre Nuvio (si hace falta, ayúdame viendo capturas por ADB o dándome los pasos clarísimos uno a uno) y deja **Configuración > Reproducción** exactamente así:
+### 4. Configurar Nuvio por control remoto completo para 4K Remux (hasta ~150 GB; probado con 120 GB sin cortes)
+Abre Nuvio tú mismo (`adb shell monkey -p com.nuvio.tv -c android.intent.category.LAUNCHER 1`), usa `adb exec-out screencap -p` para ir viendo la pantalla y navega con `adb shell input keyevent` (`19`/`20`/`21`/`22`/`23`) hasta dejar **Configuración > Reproducción** exactamente así (confirmando visualmente por captura que cada opción quedó guardada y borrando las capturas temporales al terminar):
 - **Vídeo:**
   - `Ajuste de frecuencia de fotogramas`: **Al iniciar/parar**
   - `Coincidencia de resolución`: **OFF**
@@ -126,7 +126,7 @@ Copy this block and paste it into **Antigravity** or any other AI assistant (**C
 ```text
 I have a Xiaomi TV Box S 3rd Gen (model MiTV-AFMU0, Android 14, 2 GB RAM) on my Wi-Fi network with USB / Network debugging enabled, and Nuvio (com.nuvio.tv) installed.
 
-IMPORTANT: I am not technical. Automate everything yourself whenever you have terminal access (including installing `adb`, `git`, `JDK 17`, or `Android SDK 34` if missing, without asking me to manually set up developer tools), explain everything in plain simple language, and only ask me simple questions. If you do not have terminal access, give me each command clearly one by one.
+IMPORTANT (Full hands-free remote control): I am not technical. Whenever you have terminal access, take FULL remote control over both my TV Box and inside Nuvio via ADB (`input keyevent` 19=Up, 20=Down, 21=Left, 22=Right, 23=OK, 4=Back, 3=Home + screenshots with `adb exec-out screencap -p` to inspect UI focus) and automatically install any missing PC tools (`adb`, `git`, `JDK 17`, or `Android SDK 34`), without asking me to do technical steps or use the TV remote except clicking "Allow" on the initial TV popup. Explain everything in plain, simple language. *(Only if you are a chat without terminal access, walk me through the exact steps one by one).*
 
 ### Step 0 — Connect, detect existing setup & 4 quick questions
 1. Ask me for my TV Box IP address (if I don't know how to find it, explain in 2 lines how to check `Settings > Network & Internet`, or scan my local network on port `5555`). Connect with `adb connect <IP>:5555`, tell me to accept the TV popup, and verify `ro.product.model` is `MiTV-AFMU0`.
@@ -203,8 +203,8 @@ Apply these exact settings:
    - `com.spotify.tv.android`
    - `com.amazon.amazonvideo.livingroom`
 
-### 4. Configure Nuvio for 4K Remux (up to ~150 GB; tested smoothly with 120 GB files)
-Open Nuvio (help me with ADB screenshots or clear step-by-step menu instructions) and set **Settings > Playback** (`Configuración > Reproducción`) to:
+### 4. Configure Nuvio via full remote control for 4K Remux (up to ~150 GB; tested smoothly with 120 GB files)
+Launch Nuvio yourself (`adb shell monkey -p com.nuvio.tv -c android.intent.category.LAUNCHER 1`), inspect the screen with `adb exec-out screencap -p`, and navigate with `adb shell input keyevent` (`19`/`20`/`21`/`22`/`23`) to set **Settings > Playback** (`Configuración > Reproducción`) as shown below (visually confirming each saved value via screenshot and deleting temporary screenshots afterward):
 - **Video:**
   - Frame rate matching (`Ajuste de frecuencia de fotogramas`): **Start/Stop** (`Al iniciar/parar`)
   - Resolution matching (`Coincidencia de resolución`): **OFF**

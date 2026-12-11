@@ -31,20 +31,20 @@ Para que tu ordenador (y tu IA) puedan conectarse al TV Box por Wi-Fi sin cables
 Abre **Antigravity** (o **Claude Code, Codex, Cursor, Claude, ChatGPT**, etc.) y envíale exactamente este mensaje:
 
 ```text
-Lee este repositorio y aplícame toda la configuración en mi Xiaomi TV Box S 3rd Gen y en Nuvio siguiendo exactamente PROMPT_ANTIGRAVITY.md. No soy informático, así que encárgate tú de todo lo técnico y explícame solo lo imprescindible en lenguaje sencillo:
+Lee este repositorio y aplícame toda la configuración por control remoto completo (tanto en el Xiaomi TV Box S 3rd Gen como dentro de los menús de Nuvio, usando ADB, pulsaciones de mando y capturas de pantalla) siguiendo exactamente PROMPT_ANTIGRAVITY.md. No soy informático, así que haz tú todo en automático y explícame solo lo imprescindible en lenguaje sencillo:
 https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
 ```
 
 *(Si prefieres copiar el prompt entero directamente en lugar de pasar el enlace, ábrelo en [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md)).*
 
-### Paso 3 — Acepta el aviso en la tele y contesta 4 preguntas rápidas
+### Paso 3 — Acepta el aviso en la tele y deja que tu IA maneje todo sola
 1. Cuando salga una ventanita en la tele (*¿Permitir depuración...?*), marca **"Permitir siempre desde este ordenador"** y pulsa **Aceptar**.
-2. Tu IA solo te preguntará cosas sencillas:
+2. Tu IA solo te hará 4 preguntas sencillas:
    - Si quieres quitar la pantalla llena de anuncios de Google TV poniendo el menú limpio **CleanYourTV** (no es obligatorio, pero sí **muy recomendado** para ahorrar memoria; si le dices que sí, tu IA comprueba si lo tienes y lo instala).
    - Si tu tele soporta bien **Dolby Vision** moderno o si es una tele sin Dolby Vision / más antigua (p. ej. LG antigua) donde la imagen va rara o poco fluida y conviene desactivar Dolby Vision **dentro de Nuvio**.
    - Si quieres activar bloqueo básico de publicidad con DNS Privado (`lite.xdp.es`).
    - Si prefieres mantener los soniditos del mando.
-3. Al final te indicará qué opciones tocar dentro de **Nuvio** (o te ayudará a ponerlas con capturas) para dejar el búfer perfecto para pelis de hasta ~150 GB.
+3. **¡Sin tocar el mando!** Si usas Antigravity (o cualquier IA con acceso a terminal como Claude Code, Codex o Cursor), la propia IA abrirá **Nuvio** en tu tele, irá viendo la pantalla por capturas y pulsará los botones virtualmente por control remoto para dejarte todos los menús y búferes configurados para pelis de hasta ~150 GB. *(Si usas un chat sin terminal como `claude.ai`, te irá dando los pasos exactos uno a uno).*
 
 ---
 
@@ -142,20 +142,20 @@ So your computer (and your AI) can connect to the TV Box over Wi-Fi without cabl
 Open **Antigravity** (or **Claude Code, Codex, Cursor, Claude, ChatGPT**, etc.) and send this short message:
 
 ```text
-Read this repository and apply the full setup to my Xiaomi TV Box S 3rd Gen and Nuvio following PROMPT_ANTIGRAVITY.md. I am not technical, so handle all technical steps yourself and explain only what I need to do in simple language:
+Read this repository and apply the full configuration via complete remote control (controlling both my Xiaomi TV Box S 3rd Gen and Nuvio's internal menus using ADB, remote D-pad events, and screenshots) following PROMPT_ANTIGRAVITY.md. I am not technical, so do everything automatically and explain only what I need in simple language:
 https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
 ```
 
 *(Or copy the full prompt directly from [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md#english-prompt)).*
 
-#### Step 3 — Allow the TV popup and answer 4 quick questions
+#### Step 3 — Allow the TV popup and let your AI handle everything
 1. When a popup appears on your TV (*Allow debugging?*), check **"Always allow from this computer"** and click **OK**.
-2. Your AI will only ask simple questions:
+2. Your AI will only ask 4 simple questions:
    - Whether you want to replace the ad-heavy Google TV home screen with the clean, lightweight **CleanYourTV** launcher (optional, **strongly recommended** to save RAM; if you say yes, your AI checks if it is installed and installs it for you).
    - Whether your TV handles modern **Dolby Vision** cleanly, or lacks it / is an older TV (e.g., older LG) where video looks weird or choppy and it is better to turn Dolby Vision off **inside Nuvio**.
    - Whether you want basic ad-blocking via Private DNS (`lite.xdp.es`).
    - Whether you want to keep remote navigation click sounds.
-3. Finally, it will walk you through the exact Nuvio playback settings for smooth ~150 GB 4K Remux streaming.
+3. **Hands-free setup:** With Antigravity (or any terminal-capable AI like Claude Code, Codex, or Cursor), your AI will open **Nuvio** on your TV, inspect the screen via screenshots, and press remote buttons virtually via ADB to configure every playback/buffer option for ~150 GB 4K Remuxes. *(Chat-only AIs without terminal access will guide you step by step instead).*
 
 ### Already ran this before? Update only what's new
 You don't need to start over from scratch or touch Nuvio again if nothing changed there. Whenever new tweaks are added here, just tell your AI:
