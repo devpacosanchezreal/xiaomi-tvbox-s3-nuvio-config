@@ -130,7 +130,8 @@ $settingsCommands = @(
     "settings put secure match_content_frame_rate 2",
     "settings put secure screensaver_enabled 0",
     "settings put system screen_off_timeout 1800000",
-    "settings put secure sleep_timeout 3600000"
+    "settings put secure sleep_timeout 3600000",
+    "settings put global nuvio_tvbox_config_version 1.0"
 )
 if ($PrivateDns) {
     $settingsCommands += "settings put global private_dns_mode hostname"
