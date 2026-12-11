@@ -107,8 +107,9 @@ Abre Nuvio (si hace falta, ayúdame viendo capturas por ADB o dándome los pasos
   - `Número de conexiones`: **2**
   - `Tamaño de fragmento`: **4 MB**
 
-### 5. Comprobación Wi-Fi y consejo TorBox
+### 5. Comprobación Wi-Fi, optimización opcional del router y consejo TorBox
 - Revisa con `dumpsys wifi` si el TV Box está en 5 GHz. Si ves que está en 2.4 GHz (o en una red mezclada), avísame en lenguaje sencillo para conectarlo a mi red de 5 GHz y olvidar la de 2.4 GHz.
+- **Router (opcional):** pregúntame si quiero darte acceso a mi router (abriendo la puerta de enlace en el navegador y dejando que yo inicie sesión) para optimizar su configuración Wi-Fi de fábrica (separar SSID de 2.4 y 5 GHz si están mezclados, desactivar Band Steering/MLO conflictivo, buscar un canal 5 GHz limpio con 80 MHz y mejorar la potencia/estabilidad hacia el TV Box).
 - Si uso **TorBox**, recuérdame que cuando haga el test de velocidad desde mi cuenta, ponga directamente el servidor que mejores datos me dé.
 
 ### 6. Guardar versión y verificación final
@@ -225,8 +226,9 @@ Open Nuvio (help me with ADB screenshots or clear step-by-step menu instructions
   - Connection count (`Número de conexiones`): **2**
   - Chunk size (`Tamaño de fragmento`): **4 MB**
 
-### 5. Wi-Fi Check & TorBox Tip
+### 5. Wi-Fi Check, Optional Router Tuning & TorBox Tip
 - Check `dumpsys wifi` to see if the box is on 5 GHz. If it is on 2.4 GHz (or a mixed SSID), explain clearly how to connect only to 5 GHz and forget 2.4 GHz.
+- **Router (optional):** ask me if I want to give you access to my router (opening the local gateway in the browser and letting me sign in) so you can tune its mediocre stock Wi-Fi settings (split 2.4 GHz and 5 GHz SSIDs if merged, disable problematic Band Steering/MLO, pick a clean 80 MHz 5 GHz channel, and boost signal stability for the TV Box).
 - If I use **TorBox**, remind me that after running the speed test from my TorBox account, I should directly pick whichever server gives me the best results.
 
 ### 6. Save version & Final Check
