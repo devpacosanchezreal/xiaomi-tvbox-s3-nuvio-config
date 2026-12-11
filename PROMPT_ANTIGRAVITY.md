@@ -9,13 +9,14 @@ Tengo un Xiaomi TV Box S 3rd Gen (modelo MiTV-AFMU0, Android 14, 2 GB de RAM) en
 
 IMPORTANTE: No soy informático. Haz todo tú de forma automática siempre que tengas acceso a terminal (incluyendo instalar `adb`, `git`, `JDK 17` o `Android SDK 34` si hicieran falta, sin pedirme que instale cosas raras a mano), explícame todo en lenguaje muy sencillo y pregúntame solo lo imprescindible. Si no tienes acceso a terminal, dame los comandos exactos uno a uno de forma muy clara.
 
-### Paso 0 — Conexión, detección de cambios previos y 3 preguntas rápidas
+### Paso 0 — Conexión, detección de cambios previos y 4 preguntas rápidas
 1. Pídeme la IP de mi TV Box (y si no sé mirarla, explícame en 2 líneas cómo verla en `Ajustes > Red e Internet`, o búscala tú en la red local escaneando el puerto `5555`). Conecta con `adb connect <IP>:5555`, dime que acepte el aviso en pantalla de la tele y comprueba que `ro.product.model` sea `MiTV-AFMU0`.
 2. **Modo actualización (detectar solo lo que falta / solo novedades):**
    - Lee `settings get global nuvio_tvbox_config_version`, revisa `CHANGELOG.md` (última versión: `v1.0`) y haz una comprobación rápida de solo lectura del estado real (`settings get` de los ajustes clave, `pm list packages -d`, `pm list packages com.gathin.tvhome`, `dumpsys deviceidle whitelist`, `cmd appops get`).
    - Si ves que este TV Box **ya tiene todo o parte aplicado** (por ejemplo si el usuario te pide *"aplica solo lo nuevo"*), dime en lenguaje sencillo qué ya está listo y **aplica únicamente lo que falte o haya cambiado** según el `CHANGELOG.md` (no reinstales CleanYourTV si ya está, no repitas ajustes iguales ni me hagas tocar Nuvio si no hubo cambios en Nuvio desde mi versión).
-3. Si es la primera vez (o falta configurarlo), hazme estas 3 preguntas rápidas antes de empezar:
+3. Si es la primera vez (o falta configurarlo), hazme estas 4 preguntas rápidas antes de empezar:
    - ¿Quieres quitar la pantalla de inicio con anuncios de Google TV y poner el menú limpio y ligero **CleanYourTV**? (Dime que no es obligatorio para que Nuvio vaya bien, pero sí muy recomendable para ahorrar memoria en este aparato de 2 GB).
+   - ¿Tu tele soporta bien Dolby Vision moderno, o prefieres desactivarlo (recomendado si la tele no tiene Dolby Vision o es una tele antigua —ej. LG antigua— donde el vídeo va raro o poco fluido)?
    - ¿Quieres activar un DNS privado para bloquear publicidad básica (`lite.xdp.es`) o dejar el tuyo?
    - ¿Quieres mantener los soniditos del mando al moverte por los menús (`1`) o quitarlos (`0`)?
 
@@ -88,7 +89,7 @@ Abre Nuvio (si hace falta, ayúdame viendo capturas por ADB o dándome los pasos
 - **Vídeo:**
   - `Ajuste de frecuencia de fotogramas`: **Al iniciar/parar**
   - `Coincidencia de resolución`: **OFF**
-  - `Gestión de Dolby Vision`: **Automático (recomendado)**
+  - `Gestión de Dolby Vision`: **Automático (recomendado)** si mi tele soporta bien Dolby Vision moderno. *(Si te dije que mi tele no tiene Dolby Vision o que es antigua y va rara/poco fluida: indícame en 2 líneas cómo desmarcar **Dolby Vision** en el TV Box en `Ajustes > Pantalla y sonido > Ajustes avanzados de la pantalla > Selección de formato > Manual` para que todo salga fluido en **HDR10**, y recuérdame elegir enlaces **HDR10 / HDR** o `DV + HDR10` evitando enlaces de solo `DV` puro para no ver colores morados/verdes).*
 - **Búfer & Red:**
   - `Memoria nativa de ExoPlayer`: **ON**
   - `Búferes de reproducción personalizados`: **ON**
@@ -126,13 +127,14 @@ I have a Xiaomi TV Box S 3rd Gen (model MiTV-AFMU0, Android 14, 2 GB RAM) on my 
 
 IMPORTANT: I am not technical. Automate everything yourself whenever you have terminal access (including installing `adb`, `git`, `JDK 17`, or `Android SDK 34` if missing, without asking me to manually set up developer tools), explain everything in plain simple language, and only ask me simple questions. If you do not have terminal access, give me each command clearly one by one.
 
-### Step 0 — Connect, detect existing setup & 3 quick questions
+### Step 0 — Connect, detect existing setup & 4 quick questions
 1. Ask me for my TV Box IP address (if I don't know how to find it, explain in 2 lines how to check `Settings > Network & Internet`, or scan my local network on port `5555`). Connect with `adb connect <IP>:5555`, tell me to accept the TV popup, and verify `ro.product.model` is `MiTV-AFMU0`.
 2. **Update Mode (detect only what's missing / new):**
    - Read `settings get global nuvio_tvbox_config_version`, check `CHANGELOG.md` (latest: `v1.0`), and do a quick read-only inspection of current state (`settings get`, `pm list packages -d`, `pm list packages com.gathin.tvhome`, `dumpsys deviceidle whitelist`, `cmd appops get`).
    - If part or all of this setup is **already applied** (or I asked to apply only new updates), tell me clearly what is already configured and **apply ONLY missing or new items** from `CHANGELOG.md` (do not rebuild/reinstall CleanYourTV if already installed, do not repeat matching settings, and skip Nuvio menus if nothing in Nuvio changed since my version).
-3. If this is a first-time setup (or items are missing), ask me these 3 quick questions first:
+3. If this is a first-time setup (or items are missing), ask me these 4 quick questions first:
    - Do you want to replace the ad-heavy Google TV home screen with the clean, lightweight **CleanYourTV** launcher? (Tell me it is optional for Nuvio, but strongly recommended to save RAM on this 2 GB device).
+   - Does your TV handle modern Dolby Vision smoothly, or should we disable Dolby Vision because your TV lacks it or is an older model (e.g., older LG) where video looks weird/stuttery?
    - Do you want to enable basic ad-blocking via Private DNS (`lite.xdp.es`), or leave DNS unchanged?
    - Do you want to keep remote click sounds (`1`) or mute them (`0`)?
 
@@ -205,7 +207,7 @@ Open Nuvio (help me with ADB screenshots or clear step-by-step menu instructions
 - **Video:**
   - Frame rate matching (`Ajuste de frecuencia de fotogramas`): **Start/Stop** (`Al iniciar/parar`)
   - Resolution matching (`Coincidencia de resolución`): **OFF**
-  - Dolby Vision handling (`Gestión de Dolby Vision`): **Auto (recommended)** (`Automático (recomendado)`)
+  - Dolby Vision handling (`Gestión de Dolby Vision`): **Auto (recommended)** (`Automático (recomendado)`) if my TV supports modern Dolby Vision cleanly. *(If I told you my TV lacks Dolby Vision or is older and looks weird/choppy: walk me through unchecking **Dolby Vision** under `Settings > Display & Sound > Advanced display settings > Format selection > Manual` on the TV Box so everything plays smoothly in **HDR10**, and remind me to pick **HDR10 / HDR** or hybrid `DV + HDR10` links instead of `DV-only` links to avoid purple/green colors).*
 - **Buffer & Network:**
   - ExoPlayer native memory (`Memoria nativa de ExoPlayer`): **ON**
   - Custom playback buffers (`Búferes de reproducción personalizados`): **ON**

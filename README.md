@@ -37,10 +37,11 @@ https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
 
 *(Si prefieres copiar el prompt entero directamente en lugar de pasar el enlace, ábrelo en [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md)).*
 
-### Paso 3 — Acepta el aviso en la tele y contesta 3 preguntas rápidas
+### Paso 3 — Acepta el aviso en la tele y contesta 4 preguntas rápidas
 1. Cuando salga una ventanita en la tele (*¿Permitir depuración...?*), marca **"Permitir siempre desde este ordenador"** y pulsa **Aceptar**.
 2. Tu IA solo te preguntará cosas sencillas:
    - Si quieres quitar la pantalla llena de anuncios de Google TV poniendo el menú limpio **CleanYourTV** (no es obligatorio, pero sí **muy recomendado** para ahorrar memoria; si le dices que sí, tu IA comprueba si lo tienes y lo instala).
+   - Si tu tele soporta bien **Dolby Vision** moderno o si es una tele sin Dolby Vision / más antigua (p. ej. LG antigua) donde la imagen va rara o poco fluida y conviene desactivarlo.
    - Si quieres activar bloqueo básico de publicidad con DNS Privado (`lite.xdp.es`).
    - Si prefieres mantener los soniditos del mando.
 3. Al final te indicará qué opciones tocar dentro de **Nuvio** (o te ayudará a ponerlas con capturas) para dejar el búfer perfecto para pelis de hasta ~150 GB.
@@ -62,7 +63,7 @@ Puedes consultar el historial de cambios por versión en [`CHANGELOG.md`](./CHAN
 ## Consejos extra (Wi-Fi, Dolby Vision y TorBox)
 - **Wi-Fi 5 GHz:** Si en casa tienes dos redes Wi-Fi (una normal y otra `5G` / `Plus`), conecta el TV Box **solo a la de 5 GHz** y dale a *"Olvidar red"* en la normal de 2.4 GHz para que nunca baje de velocidad.
 - **Velocidad máxima normal (~200–300 Mbps):** Aunque tengas fibra de 1 GB o 2 GB, este Xiaomi tiene el Wi-Fi conectado internamente por USB 2.0, así que es completamente normal que los tests marquen ~200–290 Mbps (sobra para películas de 120–150 GB sin cortes).
-- **¿Y si tu tele NO tiene Dolby Vision?** Déjalo igualmente en **Automático (recomendado)** dentro de Nuvio (no lo quites): el Xiaomi respeta lo que admite tu tele por HDMI y evita que algunas pelis Dolby Vision (Perfil 5) se vean moradas y verdes. Si prefieres curarte en salud, elige enlaces **HDR10 / HDR** antes que **DV** puro (y si una barra de sonido en medio engaña a la tele, desmarca Dolby Vision en *Ajustes → Pantalla y sonido → Ajustes avanzados de la pantalla → Selección de formato → Manual*).
+- **¿Y si tu tele NO tiene Dolby Vision, o es antigua (ej. LG antigua) y notas la imagen rara / poco fluida?** Si la tele no tiene Dolby Vision o ves que con Dolby Vision la imagen pierde fluidez o hace cosas raras, lo más recomendable es **desactivar Dolby Vision en el Xiaomi**: ve en la tele a *Ajustes → Pantalla y sonido → Ajustes avanzados de la pantalla → Selección de formato → Manual* y **desmarca Dolby Vision**. Así toda película saldrá en **HDR10 normal, mucho más fluido y sin efectos raros**. (Nota: en Nuvio elige enlaces que pongan **HDR10 / HDR** o `DV + HDR10` y evita los de solo `DV` puro sin HDR10 para no ver colores morados/verdes).
 - **Si usas TorBox:** Cuando hagas el test de velocidad desde tu cuenta, pon directamente el servidor que mejores datos te dé.
 
 ---
@@ -146,10 +147,11 @@ https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
 
 *(Or copy the full prompt directly from [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md#english-prompt)).*
 
-#### Step 3 — Allow the TV popup and answer 3 quick questions
+#### Step 3 — Allow the TV popup and answer 4 quick questions
 1. When a popup appears on your TV (*Allow debugging?*), check **"Always allow from this computer"** and click **OK**.
 2. Your AI will only ask simple questions:
    - Whether you want to replace the ad-heavy Google TV home screen with the clean, lightweight **CleanYourTV** launcher (optional, **strongly recommended** to save RAM; if you say yes, your AI checks if it is installed and installs it for you).
+   - Whether your TV handles modern **Dolby Vision** cleanly, or lacks it / is an older TV (e.g., older LG) where video looks weird or choppy and it is better to turn Dolby Vision off.
    - Whether you want basic ad-blocking via Private DNS (`lite.xdp.es`).
    - Whether you want to keep remote navigation click sounds.
 3. Finally, it will walk you through the exact Nuvio playback settings for smooth ~150 GB 4K Remux streaming.
@@ -167,7 +169,7 @@ See version history in [`CHANGELOG.md`](./CHANGELOG.md#english-changelog).
 ### Extra Tips (Wi-Fi, Dolby Vision & TorBox)
 - **5 GHz Wi-Fi:** If your router has separate 2.4 GHz and 5 GHz networks, connect the TV Box **only to 5 GHz** and "Forget" the 2.4 GHz network so it never drops speed.
 - **Normal max speed (~200–300 Mbps):** Even on 1 Gbps or 2 Gbps fiber, Xiaomi wired this box's Wi-Fi chip over an internal USB 2.0 bus, so ~200–290 Mbps in speed tests is completely normal and more than double what 120–150 GB Remuxes need.
-- **What if your TV does NOT support Dolby Vision?** Still keep Nuvio's Dolby Vision handling on **Auto (recommended)**: the Xiaomi checks your TV over HDMI and prevents purple/green colors on Dolby Vision Profile 5 files. To be extra safe, pick **HDR10 / HDR** links over **DV-only** links (or if a soundbar passes wrong HDMI capabilities, uncheck Dolby Vision under *Settings → Display & Sound → Advanced display settings → Format selection → Manual*).
+- **What if your TV does NOT have Dolby Vision, or is an older TV (e.g., older LG) where Dolby Vision looks weird / stuttery?** If your TV lacks Dolby Vision or motion looks choppy/weird in Dolby Vision, the best fix is to **turn off Dolby Vision on the Xiaomi box**: go to *Settings → Display & Sound → Advanced display settings → Format selection → Manual* and **uncheck Dolby Vision**. Everything will play in clean, smooth **HDR10** instead. (Tip: in Nuvio pick **HDR10 / HDR** or hybrid `DV + HDR10` links and avoid `DV-only` Profile 5 links so colors don't turn purple/green).
 - **TorBox:** When you run the speed test from your TorBox account, directly select whichever server gives you the best results.
 
 <details>
