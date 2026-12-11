@@ -36,7 +36,7 @@ Deshabilita para el usuario `0` (`pm disable-user --user 0 <paquete>`) estos paq
 - `com.mitv.tvhome.atv`
 - `com.mitv.tvhome.mitvplus`
 
-*(Opcional — Launcher limpio):* Si quiero sustituir el launcher oficial lleno de anuncios por **CleanYourTV** (`com.gathin.tvhome`), pregúntame primero antes de tocar el launcher; si te digo que sí (y ya está instalado), configúralo como launcher por defecto (`com.gathin.tvhome/.MainActivity`), activa sus servicios de accesibilidad (`com.gathin.tvhome/.InputKeyService:com.gathin.tvhome/.HomeKeyService`) y **solo después** deshabilita `com.google.android.apps.tv.launcherx`.
+*(Opcional, muy recomendado — Launcher ligero CleanYourTV):* Pregúntame primero si quiero sustituir el launcher oficial de Google TV (que consume bastante RAM con anuncios y recomendaciones) por **CleanYourTV** (`com.gathin.tvhome`, https://github.com/Gathin23/cleanyourtv). No es obligatorio para que Nuvio vaya fluido, pero ayuda bastante a liberar RAM en este modelo de 2 GB. Si te digo que sí, comprueba primero que `com.gathin.tvhome` está instalado (si no, ayúdame a descargarlo e instalarlo por ADB), configúralo como launcher por defecto (`com.gathin.tvhome/.MainActivity`), activa sus servicios de accesibilidad (`com.gathin.tvhome/.InputKeyService:com.gathin.tvhome/.HomeKeyService`) y **solo después** deshabilita `com.google.android.apps.tv.launcherx` (nunca antes de verificar que el otro launcher funciona).
 
 ### 2. Ajustes de sistema, pantalla, animaciones y red (por ADB)
 Aplica estos ajustes exactamente:
@@ -69,7 +69,7 @@ Como el TV Box tiene ~1917 MB de RAM total, protege a Nuvio y frena las apps que
    - `com.spotify.tv.android`
    - `com.amazon.amazonvideo.livingroom` (Prime Video)
 
-### 4. Configuración exacta de Nuvio (`com.nuvio.tv`) para reproducción 4K Remux (hasta ~80 GB) sin tirones
+### 4. Configuración exacta de Nuvio (`com.nuvio.tv`) para reproducción 4K Remux (hasta ~150 GB; probado en archivos de 120 GB) sin tirones
 Guíame por la interfaz (o abre Nuvio por ADB y ve revisando con capturas de pantalla si quieres) para dejar **Configuración > Reproducción** así:
 - **Vídeo:**
   - `Ajuste de frecuencia de fotogramas`: **Al iniciar/parar**
@@ -94,7 +94,7 @@ Guíame por la interfaz (o abre Nuvio por ADB y ve revisando con capturas de pan
 
 ### 5. Buenas prácticas de red (solo comprobación en el TV Box)
 - Revisa con `dumpsys wifi` en qué banda está conectado el chip `aml_w2` del TV Box. Si ves que está en 2.4 GHz (o en una red mezclada 2.4/5 GHz con riesgo de caer a 2.4 GHz), avísame para conectarlo a un SSID exclusivo de 5 GHz y olvidar las redes de 2.4 GHz desde el propio TV Box.
-- Si uso **TorBox**, recuérdame hacer su test de CDN desde mi cuenta para fijar el servidor Edge con menor latencia y mayor velocidad en mi zona.
+- Si uso **TorBox**, recuérdame que cuando haga el test de velocidad desde mi cuenta, ponga directamente el servidor que mejores datos me dé.
 
 ### 6. Verificación final
 Cuando termines todo:

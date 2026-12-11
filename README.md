@@ -1,6 +1,6 @@
 # Xiaomi TV Box S (3rd Gen) + Nuvio — Configuración Optimizada
 
-Configuración completa probada en **Xiaomi TV Box S 3rd Gen** (`MiTV-AFMU0`, Android 14, 2 GB de RAM, Wi-Fi 6 `aml_w2`) y **Nuvio** (`com.nuvio.tv`), optimizada para reproducción fluida **4K Remux (hasta ~80 GB)** sin microcortes, ni congelaciones por falta de memoria, ni saltos de refresco o color.
+Configuración completa probada en **Xiaomi TV Box S 3rd Gen** (`MiTV-AFMU0`, Android 14, 2 GB de RAM, Wi-Fi 6 `aml_w2`) y **Nuvio** (`com.nuvio.tv`), optimizada para reproducción fluida **4K Remux (hasta ~150 GB; probado con archivos de 120 GB sin cortes)** sin microcortes, ni congelaciones por falta de memoria, ni saltos de refresco o color.
 
 > [!NOTE]
 > **Privacidad:** Este repositorio no incluye direcciones IP, MACs, redes Wi-Fi, configuración de router ni credenciales personales.
@@ -44,6 +44,11 @@ Para verificar después que todo quedó aplicado y ver estado de RAM / Wi-Fi / r
 
 ### 1. Debloat seguro (26 paquetes de Xiaomi y telemetría)
 Deshabilita para el usuario `0` (`pm disable-user --user 0`) apps y servicios preinstalados de Xiaomi/Google que consumen RAM en segundo plano sin romper el sistema ni la tienda. Consulta la lista exacta en [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md) o en [`scripts/apply-tvbox-config.ps1`](./scripts/apply-tvbox-config.ps1).
+
+#### ¿Hace falta instalar CleanYourTV?
+- **No es obligatorio** para que funcione el ajuste de vídeo, búfer y red en Nuvio, **pero sí muy recomendable**: el launcher oficial de Google TV (`com.google.android.apps.tv.launcherx`) consume bastante RAM con banners y recomendaciones en segundo plano.
+- **CleanYourTV** (`com.gathin.tvhome`, disponible en https://github.com/Gathin23/cleanyourtv) es un launcher limpio y mucho más ligero pensado para ahorrar memoria en estos 2 GB de RAM.
+- **Importante:** si decides ponerlo, instálalo y fíjalo primero como launcher predeterminado (o pasa `-IncludeLauncherDebloat` al script solo cuando ya esté instalado); nunca deshabilites `com.google.android.apps.tv.launcherx` sin tener otro launcher funcionando.
 
 ### 2. Sistema, pantalla y agilidad (ADB)
 | Ajuste | Valor | Motivo |
@@ -96,4 +101,4 @@ Deshabilita para el usuario `0` (`pm disable-user --user 0`) apps y servicios pr
 ## Notas sobre Wi-Fi y velocidad máxima en este modelo
 - **Conecta solo a 5 GHz dedicado:** el chip `aml_w2` puede ser rechazado en redes dual-band/MLO combinadas y caer a 2.4 GHz (~60–95 Mbps reales). Conviene conectar el TV Box a un SSID exclusivo de 5 GHz (WPA2 o WPA2/WPA3 compatible) y olvidar la red de 2.4 GHz.
 - **Por qué no supera ~200–300 Mbps aunque tengas fibra de 1–2 Gbps:** el módulo Wi-Fi 6 interno va conectado al SoC por bus **USB 2.0** (techo físico bruto de 480 Mbps) con radio de 80 MHz (`1200 Mbps` PHY máximo). Lo normal y saludable en uso real son **200–290 Mbps**, más del doble de lo que necesita cualquier Remux 4K HDR (~80–130 Mbps).
-- **TorBox (si lo usas):** realiza el test de CDN desde tu cuenta de TorBox y fija el servidor Edge con menor latencia y mayor velocidad para tu zona.
+- **TorBox (si lo usas):** cuando hagas el test de velocidad desde tu cuenta, pon directamente el servidor que mejores datos te dé.
