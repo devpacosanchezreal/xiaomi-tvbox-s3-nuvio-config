@@ -1,24 +1,76 @@
-# Xiaomi TV Box S (3rd Gen) + Nuvio — Configuración Optimizada / Optimized Configuration
+# Xiaomi TV Box S (3rd Gen) + Nuvio — Configuración Fácil
 
 🇪🇸 **Español** | 🇬🇧 [English version below](#english-version)
 
-Configuración completa probada en **Xiaomi TV Box S 3rd Gen** (`MiTV-AFMU0`, Android 14, 2 GB de RAM, Wi-Fi 6 `aml_w2`) y **Nuvio** (`com.nuvio.tv`), optimizada para reproducción fluida **4K Remux (hasta ~150 GB; probado con archivos de 120 GB sin cortes)** sin microcortes, ni congelaciones por falta de memoria, ni saltos de refresco o color.
+Optimización probada para **Xiaomi TV Box S 3rd Gen** (`MiTV-AFMU0`) y **Nuvio**, pensada para ver películas **4K Remux muy pesadas (hasta ~150 GB; probado con 120 GB sin un solo corte)** y dejar el aparato rápido, limpio y sin anuncios.
 
-> [!NOTE]
-> **Privacidad:** Este repositorio no incluye direcciones IP, MACs, redes Wi-Fi, configuración de router ni credenciales personales.
+> [!TIP]
+> **No necesitas saber informática.** Solo dale este enlace a tu IA y ella se encarga de casi todo paso a paso.
 
 ---
 
-## Formas de aplicarlo
+## Cómo hacerlo en 3 pasos (sin saber informática)
 
-### Opción A — Usando Antigravity o cualquier otro asistente de IA (recomendado)
-1. Abre [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md).
-2. Copia todo el bloque del prompt y pégalo en **Antigravity** o en cualquier otro agente/asistente de IA (como **Claude Code, Codex, Cursor, Claude**, etc.).
-   - Si tu agente tiene acceso a terminal, ejecutará los comandos `adb` directamente; si usas un chat sin terminal (como `claude.ai`), te irá dando los comandos exactos paso a paso para copiar y pegar.
-3. Cuando te lo pida, dale la IP local de tu TV Box (con **Depuración por red** activada en *Opciones para desarrolladores*) y acepta el aviso RSA en la tele.
+### Paso 1 — Mini-tutorial: Cómo activar el modo depuración en tu Xiaomi TV Box
+Para que tu ordenador (y tu IA) puedan conectarse al TV Box por Wi-Fi sin cables:
 
-### Opción B — Mediante script ADB directo
-Con `adb` instalado en tu PC y la depuración por red activada en el TV Box:
+1. **Desbloquear las opciones ocultas (solo se hace una vez):**
+   - En la pantalla principal de la tele, sube arriba a la derecha y entra en **Ajustes** / **Configuración** (icono de la rueda dentada).
+   - Entra en **Sistema** → **Información** (en algunas versiones aparece como *Preferencias del dispositivo* → *Información*).
+   - Baja del todo hasta **Compilación del SO Android TV** (o *Compilación*) y pulsa el botón **OK** del mando **7 veces seguidas** hasta que abajo salga *"Ahora eres desarrollador"*.
+2. **Activar la depuración:**
+   - Pulsa **Atrás** en el mando para volver a **Sistema** y entra en la nueva opción **Opciones para desarrolladores** (sale abajo del todo).
+   - Activa **Depuración USB** (acepta el aviso si sale; en Xiaomi TV Box esto habilita también la conexión ADB por Wi-Fi).
+   - Si además ves **Depuración inalámbrica** o **Depuración por red**, actívala también.
+3. **Ver la IP de tu TV Box (opcional — tu IA también la puede buscar sola):**
+   - En **Ajustes** → **Red e Internet**, pulsa sobre tu Wi-Fi actual: ahí verás la **Dirección IP** (algo tipo `192.168.1.XXX`).
+
+*(Deja el TV Box encendido y conectado al mismo Wi-Fi que tu ordenador).*
+
+### Paso 2 — Pídeselo a tu IA
+Abre **Antigravity** (o **Claude Code, Codex, Cursor, Claude, ChatGPT**, etc.) y envíale exactamente este mensaje:
+
+```text
+Lee este repositorio y aplícame toda la configuración en mi Xiaomi TV Box S 3rd Gen y en Nuvio siguiendo exactamente PROMPT_ANTIGRAVITY.md. No soy informático, así que encárgate tú de todo lo técnico y explícame solo lo imprescindible en lenguaje sencillo:
+https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
+```
+
+*(Si prefieres copiar el prompt entero directamente en lugar de pasar el enlace, ábrelo en [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md)).*
+
+### Paso 3 — Acepta el aviso en la tele y contesta 3 preguntas rápidas
+1. Cuando salga una ventanita en la tele (*¿Permitir depuración...?*), marca **"Permitir siempre desde este ordenador"** y pulsa **Aceptar**.
+2. Tu IA solo te preguntará cosas sencillas:
+   - Si quieres quitar la pantalla llena de anuncios de Google TV poniendo el menú limpio **CleanYourTV** (no es obligatorio, pero sí **muy recomendado** para ahorrar memoria; si le dices que sí, tu IA comprueba si lo tienes y lo instala).
+   - Si quieres activar bloqueo básico de publicidad con DNS Privado (`lite.xdp.es`).
+   - Si prefieres mantener los soniditos del mando.
+3. Al final te indicará qué opciones tocar dentro de **Nuvio** (o te ayudará a ponerlas con capturas) para dejar el búfer perfecto para pelis de hasta ~150 GB.
+
+---
+
+## ¿Ya lo hiciste antes y solo quieres instalar lo nuevo?
+No hace falta repetir todo desde cero ni volver a tocar Nuvio si no ha cambiado nada ahí. Cuando haya novedades en este repositorio, dile simplemente a tu IA:
+
+```text
+Compara mi TV Box con el CHANGELOG.md y PROMPT_ANTIGRAVITY.md de este repositorio y aplícame SOLO las cosas nuevas o que me falten, sin repetir lo que ya está puesto:
+https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
+```
+
+Puedes consultar el historial de cambios por versión en [`CHANGELOG.md`](./CHANGELOG.md).
+
+---
+
+## Consejos extra (Wi-Fi y TorBox)
+- **Wi-Fi 5 GHz:** Si en casa tienes dos redes Wi-Fi (una normal y otra `5G` / `Plus`), conecta el TV Box **solo a la de 5 GHz** y dale a *"Olvidar red"* en la normal de 2.4 GHz para que nunca baje de velocidad.
+- **Velocidad máxima normal (~200–300 Mbps):** Aunque tengas fibra de 1 GB o 2 GB, este Xiaomi tiene el Wi-Fi conectado internamente por USB 2.0, así que es completamente normal que los tests marquen ~200–290 Mbps (sobra para películas de 120–150 GB sin cortes).
+- **Si usas TorBox:** Cuando hagas el test de velocidad desde tu cuenta, pon directamente el servidor que mejores datos te dé.
+
+---
+
+<details>
+<summary><b>Detalles técnicos avanzados y scripts manuales (no hace falta abrirlo si usas IA)</b></summary>
+
+### Opción manual por script ADB
+Si prefieres lanzarlo sin IA con `adb` instalado:
 
 **Windows (PowerShell):**
 ```powershell
@@ -31,180 +83,99 @@ chmod +x ./scripts/apply-tvbox-config.sh ./scripts/verify-tvbox.sh
 ./scripts/apply-tvbox-config.sh "<IP_DE_TU_TV_BOX>"
 ```
 
-Opciones útiles del script:
-- `-PrivateDns "lite.xdp.es"` / `--private-dns lite.xdp.es`: configura DNS Privado (opcional).
-- `-IncludeLauncherDebloat` / `--include-launcher-debloat`: deshabilita `com.google.android.apps.tv.launcherx` y configura **CleanYourTV** (`com.gathin.tvhome`) **solo si ya lo tienes instalado**.
-- `-DisableNavSounds` / `--disable-nav-sounds`: desactiva los clics de navegación (por defecto se mantienen activos).
+Opciones del script:
+- `-PrivateDns "lite.xdp.es"` / `--private-dns lite.xdp.es`: configura DNS Privado.
+- `-IncludeLauncherDebloat` / `--include-launcher-debloat`: fija **CleanYourTV** (`com.gathin.tvhome`) como launcher y deshabilita `com.google.android.apps.tv.launcherx` **solo si ya está instalado**.
+- `-DisableNavSounds` / `--disable-nav-sounds`: desactiva los clics de navegación.
 
-Para verificar después que todo quedó aplicado y ver estado de RAM / Wi-Fi / reproducción en directo:
+Comprobación rápida en modo lectura:
 ```powershell
 .\scripts\verify-tvbox.ps1 -TvBoxIp "<IP_DE_TU_TV_BOX>"
 ```
 
----
+### Qué cambia exactamente en el TV Box y en Nuvio
+1. **Debloat seguro:** deshabilita para el usuario `0` (`pm disable-user --user 0`) 26 paquetes de Xiaomi y telemetría que consumen RAM en segundo plano (ver lista completa en [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md) o [`scripts/apply-tvbox-config.ps1`](./scripts/apply-tvbox-config.ps1)).
+2. **Launcher limpio CleanYourTV (`com.gathin.tvhome`, opcional pero muy recomendado):** disponible en https://github.com/Gathin23/cleanyourtv (~572 KB). No está en Play Store; se compila e instala desde su repo (`launcher/build-and-install.ps1` / `.sh` con JDK 17–22 + Android SDK 34, o `tools/docker-build.sh`).
+3. **Ajustes ADB:** animaciones a `0.5`, `hdr_conversion_mode=1` (Passthrough), `match_content_frame_rate=2`, `wifi_scan_always_enabled=0`, `wifi_networks_available_notification_on=0`, `location_mode=3` (para que CleanYourTV siga mostrando el nombre del Wi-Fi), `screensaver_enabled=0`, `screen_off_timeout=1800000`, `sleep_timeout=3600000`.
+4. **Prioridad RAM (~1.9 GB reales):** `com.nuvio.tv` en lista blanca de Doze + `RUN_IN_BACKGROUND allow`; restricción en segundo plano + `force-stop` para `com.google.android.youtube.tv`, `com.spotify.tv.android` y `com.amazon.amazonvideo.livingroom`.
+5. **Nuvio (`Configuración > Reproducción`):**
+   - **Vídeo:** Ajuste de frecuencia de fotogramas `Al iniciar/parar` · Coincidencia de resolución `OFF` · Dolby Vision `Automático (recomendado)`.
+   - **Búfer & Red:** Memoria nativa ExoPlayer `ON` · Búferes personalizados `ON` (`15s / 35s / 5s / 5s / 0s`) · Presupuesto de memoria gestionado `ON` · Tamaño del búfer objetivo `150 MB (134+16 MB)` *(no subir a 200 MB porque en 2 GB de RAM el techo seguro es ~174 MB y pasarse causa microtirones por GC)* · Permitir búfer mayor `OFF` · Caché de disco VOD `OFF` · Red personalizada `ON` · Conexiones paralelas `ON` (`2` conexiones × `4 MB`).
 
-## Qué incluye esta optimización
+</details>
 
-### 1. Debloat seguro (26 paquetes de Xiaomi y telemetría)
-Deshabilita para el usuario `0` (`pm disable-user --user 0`) apps y servicios preinstalados de Xiaomi/Google que consumen RAM en segundo plano sin romper el sistema ni la tienda. Consulta la lista exacta en [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md) o en [`scripts/apply-tvbox-config.ps1`](./scripts/apply-tvbox-config.ps1).
-
-#### ¿Hace falta instalar CleanYourTV?
-- **No es obligatorio** para que funcione el ajuste de vídeo, búfer y red en Nuvio, **pero sí muy recomendable**: el launcher oficial de Google TV (`com.google.android.apps.tv.launcherx`) consume bastante RAM con banners y recomendaciones en segundo plano.
-- **CleanYourTV** (`com.gathin.tvhome`, https://github.com/Gathin23/cleanyourtv) es un launcher limpio y ligero (~572 KB) pensado para ahorrar memoria en estos 2 GB de RAM. No se descarga de Play Store: se compila e instala desde su repo (`launcher/build-and-install.ps1` en Windows o `launcher/build-and-install.sh` en macOS/Linux con JDK 17–22 y Android SDK 34, o bien con Docker mediante `tools/docker-build.sh`).
-- **Con el prompt de IA (`PROMPT_ANTIGRAVITY.md`):** tu IA comprueba si `com.gathin.tvhome` ya está instalado y, si le dices que quieres ponerlo, clona su repo y lo compila/instala automáticamente por ADB antes de deshabilitar `com.google.android.apps.tv.launcherx`. Si ejecutas el script ADB manual (`-IncludeLauncherDebloat`), instálalo antes para no deshabilitar el launcher de Google TV sin reemplazo.
-
-### 2. Sistema, pantalla y agilidad (ADB)
-| Ajuste | Valor | Motivo |
-| --- | --- | --- |
-| `window_animation_scale` / `transition_animation_scale` / `animator_duration_scale` | `0.5` | Interfaz más rápida sin eliminar animaciones |
-| `hdr_conversion_mode` | `1` (Passthrough) | Equivale a *Adaptarse al rango dinámico del contenido*; evita lavados de color y conversiones forzadas |
-| `match_content_frame_rate` | `2` | Igualado de frecuencia de fotogramas según el contenido |
-| `wifi_scan_always_enabled` | `0` | Evita escaneos Wi-Fi en segundo plano |
-| `wifi_networks_available_notification_on` | `0` | Sin notificaciones de redes abiertas |
-| `location_mode` | `3` | **Mantener en 3** para que Android muestre el nombre real del Wi-Fi (SSID) en launchers como CleanYourTV en vez de "Wi-Fi" genérico |
-| `screensaver_enabled` | `0` | Desactiva salvapantallas automático |
-| `screen_off_timeout` / `sleep_timeout` | `1800000` / `3600000` | 30 min pantalla / 60 min reposo |
-
-### 3. Gestión de RAM (~1.9 GB reales) y segundo plano
-- **Prioridad para Nuvio (`com.nuvio.tv`):** añadido a la lista blanca de Doze (`deviceidle whitelist`) + permisos `RUN_IN_BACKGROUND allow` y `RUN_ANY_IN_BACKGROUND allow`.
-- **Contención de apps tragonas en segundo plano** (`RUN_IN_BACKGROUND ignore`, `RUN_ANY_IN_BACKGROUND ignore` + `am force-stop`):
-  - `com.google.android.youtube.tv` (evita el servicio persistente `youtube.tv.recommendations`)
-  - `com.spotify.tv.android`
-  - `com.amazon.amazonvideo.livingroom` (Prime Video)
-
-### 4. Ajustes exactos dentro de Nuvio (`Configuración > Reproducción`)
-
-#### Vídeo
-- **Ajuste de frecuencia de fotogramas:** `Al iniciar/parar`
-- **Coincidencia de resolución:** `OFF`
-- **Gestión de Dolby Vision:** `Automático (recomendado)`
-
-#### Búfer & Red (clave para los 2 GB de RAM)
-- **Memoria nativa de ExoPlayer:** `ON`
-- **Búferes de reproducción personalizados:** `ON`
-- **Duración mínima del búfer:** `15s`
-- **Duración máxima del búfer:** `35s`
-- **Búfer inicial:** `5s`
-- **Búfer tras un corte:** `5s`
-- **Duración del búfer de retroceso:** `0s`
-- **Presupuesto de memoria gestionado:** `ON`
-- **Tamaño del búfer objetivo:** `150 MB (134+16 MB)`
-- **Permitir búfer objetivo mayor:** `OFF`
-- **Caché de disco VOD:** `OFF`
-- **Red personalizada:** `ON`
-- **Conexiones paralelas:** `ON`
-- **Número de conexiones:** `2`
-- **Tamaño de fragmento:** `4 MB`
-
-> [!IMPORTANT]
-> **Por qué 150 MB y 2×4 MB en lugar de 200 MB / 4×8 MB:** en el Xiaomi TV Box S 3rd Gen (2 GB de RAM), el techo seguro de memoria gestionada de Nuvio (`MemoryBudget`) es ~174 MB. Subir el búfer a 200 MB o activar la caché de disco VOD provoca pausas largas del Garbage Collector de Android (500–700 ms) y eventos `Davey!` / microcortes en imagen aunque la conexión de internet vaya sobrada. Con **150 MB (134+16 MB)** + **2×4 MB** + **Caché VOD OFF** el streaming a ~126 Mbps funciona sin cortes.
-
----
-
-## Notas sobre Wi-Fi y velocidad máxima en este modelo
-- **Conecta solo a 5 GHz dedicado:** el chip `aml_w2` puede ser rechazado en redes dual-band/MLO combinadas y caer a 2.4 GHz (~60–95 Mbps reales). Conviene conectar el TV Box a un SSID exclusivo de 5 GHz (WPA2 o WPA2/WPA3 compatible) y olvidar la red de 2.4 GHz.
-- **Por qué no supera ~200–300 Mbps aunque tengas fibra de 1–2 Gbps:** el módulo Wi-Fi 6 interno va conectado al SoC por bus **USB 2.0** (techo físico bruto de 480 Mbps) con radio de 80 MHz (`1200 Mbps` PHY máximo). Lo normal y saludable en uso real son **200–290 Mbps**, más del doble de lo que necesita cualquier Remux 4K HDR (~80–130 Mbps).
-- **TorBox (si lo usas):** cuando hagas el test de velocidad desde tu cuenta, pon directamente el servidor que mejores datos te dé.
+> [!NOTE]
+> **Privacidad:** Este repositorio no incluye direcciones IP, MACs, redes Wi-Fi, configuración de router ni credenciales personales.
 
 ---
 
 <a id="english-version"></a>
-## 🇬🇧 English Version
+## 🇬🇧 English Version — Easy Setup
 
-Full configuration tested on **Xiaomi TV Box S (3rd Gen)** (`MiTV-AFMU0`, Android 14, 2 GB RAM, `aml_w2` Wi-Fi 6) and **Nuvio** (`com.nuvio.tv`), tuned for smooth **4K Remux playback (up to ~150 GB; tested smoothly with 120 GB files)** with zero micro-stutter, no out-of-memory GC freezes, and proper frame-rate / HDR matching.
+Tested optimization for **Xiaomi TV Box S (3rd Gen)** (`MiTV-AFMU0`) and **Nuvio**, tuned for ultra-heavy **4K Remux playback (up to ~150 GB; tested smoothly with 120 GB files)** with zero stutter, faster menus, and no home-screen clutter.
 
-> [!NOTE]
-> **Privacy:** This repository contains no personal IP addresses, MAC addresses, Wi-Fi SSIDs, router configs, or credentials.
+> [!TIP]
+> **No technical knowledge needed.** Just share this link with your AI assistant and let it handle the setup step by step.
 
-### How to Apply
+### 3-Step Setup (Non-Technical Guide)
 
-#### Option A — Using Antigravity or any other AI assistant (recommended)
-1. Open [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md) and copy the [English prompt](./PROMPT_ANTIGRAVITY.md#english-prompt).
-2. Paste it into **Antigravity** or any other AI agent/assistant (**Claude Code, Codex, Cursor, Claude**, etc.).
-   - Terminal-capable agents run the `adb` commands directly; chat-only assistants (like `claude.ai`) will walk you through the exact commands step by step.
-3. When asked, provide your TV Box local IP (with **Network debugging** enabled in *Developer options*) and accept the RSA prompt on your TV.
+#### Step 1 — Mini-Tutorial: How to enable debugging mode on your Xiaomi TV Box
+So your computer (and your AI) can connect to the TV Box over Wi-Fi without cables:
 
-#### Option B — Direct ADB Script
-With `adb` installed on your PC and Network debugging enabled on the TV Box:
+1. **Unlock Developer Options (one-time step):**
+   - On the Google TV home screen, go to the top-right **Settings** (gear icon).
+   - Open **System** → **About** (on some versions *Device Preferences* → *About*).
+   - Scroll down to **Android TV OS build** (or *Build*) and press **OK** on your remote **7 times in a row** until a toast says *"You are now a developer"*.
+2. **Turn on debugging:**
+   - Press **Back** to return to **System** and open the new **Developer options** menu at the bottom.
+   - Turn on **USB debugging** (confirm any prompt; on Xiaomi TV Box this also enables ADB over Wi-Fi).
+   - If you also see **Wireless debugging** or **Network debugging**, turn that on too.
+3. **Check your TV Box IP (optional — your AI can also find it automatically):**
+   - Go to **Settings** → **Network & Internet**, click your connected Wi-Fi network, and look for **IP address** (e.g., `192.168.1.XXX`).
 
-**Windows (PowerShell):**
-```powershell
-.\scripts\apply-tvbox-config.ps1 -TvBoxIp "<YOUR_TV_BOX_IP>"
+*(Keep the TV Box turned on and connected to the same Wi-Fi network as your computer).*
+
+#### Step 2 — Tell your AI to do it
+Open **Antigravity** (or **Claude Code, Codex, Cursor, Claude, ChatGPT**, etc.) and send this short message:
+
+```text
+Read this repository and apply the full setup to my Xiaomi TV Box S 3rd Gen and Nuvio following PROMPT_ANTIGRAVITY.md. I am not technical, so handle all technical steps yourself and explain only what I need to do in simple language:
+https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
 ```
 
-**macOS / Linux (Bash):**
-```bash
-chmod +x ./scripts/apply-tvbox-config.sh ./scripts/verify-tvbox.sh
-./scripts/apply-tvbox-config.sh "<YOUR_TV_BOX_IP>"
+*(Or copy the full prompt directly from [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md#english-prompt)).*
+
+#### Step 3 — Allow the TV popup and answer 3 quick questions
+1. When a popup appears on your TV (*Allow debugging?*), check **"Always allow from this computer"** and click **OK**.
+2. Your AI will only ask simple questions:
+   - Whether you want to replace the ad-heavy Google TV home screen with the clean, lightweight **CleanYourTV** launcher (optional, **strongly recommended** to save RAM; if you say yes, your AI checks if it is installed and installs it for you).
+   - Whether you want basic ad-blocking via Private DNS (`lite.xdp.es`).
+   - Whether you want to keep remote navigation click sounds.
+3. Finally, it will walk you through the exact Nuvio playback settings for smooth ~150 GB 4K Remux streaming.
+
+### Already ran this before? Update only what's new
+You don't need to start over from scratch or touch Nuvio again if nothing changed there. Whenever new tweaks are added here, just tell your AI:
+
+```text
+Compare my TV Box against CHANGELOG.md and PROMPT_ANTIGRAVITY.md in this repository and apply ONLY new or missing changes without redoing what is already set:
+https://github.com/devpacosanchezreal/xiaomi-tvbox-s3-nuvio-config
 ```
 
-Useful script flags:
-- `-PrivateDns "lite.xdp.es"` / `--private-dns lite.xdp.es`: sets Private DNS (optional).
-- `-IncludeLauncherDebloat` / `--include-launcher-debloat`: sets **CleanYourTV** (`com.gathin.tvhome`) as default launcher and disables `com.google.android.apps.tv.launcherx` **only if CleanYourTV is already installed**.
-- `-DisableNavSounds` / `--disable-nav-sounds`: disables navigation click sounds (enabled by default).
+See version history in [`CHANGELOG.md`](./CHANGELOG.md#english-changelog).
 
-Verify everything afterward (settings, free RAM/swap, Wi-Fi band, Doze whitelist):
-```powershell
-.\scripts\verify-tvbox.ps1 -TvBoxIp "<YOUR_TV_BOX_IP>"
-```
+### Extra Tips (Wi-Fi & TorBox)
+- **5 GHz Wi-Fi:** If your router has separate 2.4 GHz and 5 GHz networks, connect the TV Box **only to 5 GHz** and "Forget" the 2.4 GHz network so it never drops speed.
+- **Normal max speed (~200–300 Mbps):** Even on 1 Gbps or 2 Gbps fiber, Xiaomi wired this box's Wi-Fi chip over an internal USB 2.0 bus, so ~200–290 Mbps in speed tests is completely normal and more than double what 120–150 GB Remuxes need.
+- **TorBox:** When you run the speed test from your TorBox account, directly select whichever server gives you the best results.
 
-### What This Optimization Includes
+<details>
+<summary><b>Advanced technical details & manual scripts (skip if using an AI assistant)</b></summary>
 
-#### 1. Safe Debloat (26 Xiaomi & telemetry packages)
-Disables bloatware and background telemetry packages for user `0` (`pm disable-user --user 0`) without breaking system stability or the Play Store. See the full package list in [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md) or [`scripts/apply-tvbox-config.ps1`](./scripts/apply-tvbox-config.ps1).
+- **PowerShell:** `.\scripts\apply-tvbox-config.ps1 -TvBoxIp "<YOUR_TV_BOX_IP>"` (optional: `-PrivateDns "lite.xdp.es"`, `-IncludeLauncherDebloat`, `-DisableNavSounds`)
+- **Bash:** `./scripts/apply-tvbox-config.sh "<YOUR_TV_BOX_IP>"` (optional: `--private-dns lite.xdp.es`, `--include-launcher-debloat`, `--disable-nav-sounds`)
+- **Verify:** `.\scripts\verify-tvbox.ps1 -TvBoxIp "<YOUR_TV_BOX_IP>"`
+- **CleanYourTV (`com.gathin.tvhome`):** https://github.com/Gathin23/cleanyourtv — compiled & installed from source (`launcher/build-and-install.ps1` / `.sh` with JDK 17–22 + Android SDK 34, or `tools/docker-build.sh`) before disabling `com.google.android.apps.tv.launcherx`.
+- **ADB settings:** `0.5` animations, `hdr_conversion_mode=1` (Passthrough), `match_content_frame_rate=2`, `wifi_scan_always_enabled=0`, `wifi_networks_available_notification_on=0`, `location_mode=3`, `screensaver_enabled=0`, `1800000` / `3600000` timeouts, Doze whitelist + background allow for `com.nuvio.tv`, background ignore + force-stop for `com.google.android.youtube.tv`, `com.spotify.tv.android`, `com.amazon.amazonvideo.livingroom`.
+- **Nuvio (`Settings > Playback`):** Frame rate `Start/Stop` · Resolution matching `OFF` · Dolby Vision `Auto` · ExoPlayer native memory `ON` · Custom buffers `ON` (`15s/35s/5s/5s/0s`) · Managed memory budget `ON` · Target buffer `150 MB (134+16 MB)` · Allow larger target buffer `OFF` · VOD disk cache `OFF` · Custom network `ON` · Parallel connections `ON` (`2` × `4 MB`).
 
-##### Do I need to install CleanYourTV?
-- **Not mandatory** for Nuvio video, buffer, and network tuning to work, **but strongly recommended**: the stock Google TV launcher (`com.google.android.apps.tv.launcherx`) consumes significant RAM with background banners and recommendations.
-- **CleanYourTV** (`com.gathin.tvhome`, https://github.com/Gathin23/cleanyourtv) is a clean, lightweight launcher (~572 KB) that frees memory on this 2 GB RAM box. It is not on the Play Store—it builds and installs from source via its repo (`launcher/build-and-install.ps1` on Windows or `launcher/build-and-install.sh` on macOS/Linux using JDK 17–22 + Android SDK 34, or via Docker with `tools/docker-build.sh`).
-- **Using the AI prompt (`PROMPT_ANTIGRAVITY.md`):** your AI checks whether `com.gathin.tvhome` is already installed and, if you say yes, clones CleanYourTV and builds/installs it over ADB before disabling `com.google.android.apps.tv.launcherx`. If running the manual ADB script (`-IncludeLauncherDebloat`), install CleanYourTV first so you never disable Google TV's launcher without a replacement.
-
-#### 2. System, Display & UI Speed (ADB)
-| Setting | Value | Reason |
-| --- | --- | --- |
-| `window_animation_scale` / `transition_animation_scale` / `animator_duration_scale` | `0.5` | Snappier UI without disabling animations |
-| `hdr_conversion_mode` | `1` (Passthrough) | Matches content dynamic range; prevents washed-out colors and forced HDR conversions |
-| `match_content_frame_rate` | `2` | Matches display refresh rate to content |
-| `wifi_scan_always_enabled` | `0` | Stops background Wi-Fi scanning |
-| `wifi_networks_available_notification_on` | `0` | Disables open network notifications |
-| `location_mode` | `3` | **Keep at 3** so Android displays the real Wi-Fi SSID in launchers like CleanYourTV instead of generic "Wi-Fi" |
-| `screensaver_enabled` | `0` | Disables automatic screensaver |
-| `screen_off_timeout` / `sleep_timeout` | `1800000` / `3600000` | 30 min screen / 60 min sleep |
-
-#### 3. RAM Management (~1.9 GB total) & Background Limits
-- **Priority for Nuvio (`com.nuvio.tv`):** added to Doze whitelist (`deviceidle whitelist`) + `RUN_IN_BACKGROUND allow` and `RUN_ANY_IN_BACKGROUND allow`.
-- **Restrict memory-heavy background apps** (`RUN_IN_BACKGROUND ignore`, `RUN_ANY_IN_BACKGROUND ignore` + `am force-stop`):
-  - `com.google.android.youtube.tv` (also prevents persistent `youtube.tv.recommendations` process)
-  - `com.spotify.tv.android`
-  - `com.amazon.amazonvideo.livingroom` (Prime Video)
-
-#### 4. Exact Nuvio Settings (`Settings > Playback` / `Configuración > Reproducción`)
-
-##### Video
-- **Frame rate matching (`Ajuste de frecuencia de fotogramas`):** `Start/Stop` (`Al iniciar/parar`)
-- **Resolution matching (`Coincidencia de resolución`):** `OFF`
-- **Dolby Vision handling (`Gestión de Dolby Vision`):** `Auto (recommended)` (`Automático (recomendado)`)
-
-##### Buffer & Network (critical for 2 GB RAM)
-- **ExoPlayer native memory (`Memoria nativa de ExoPlayer`):** `ON`
-- **Custom playback buffers (`Búferes de reproducción personalizados`):** `ON`
-- **Minimum buffer (`Duración mínima del búfer`):** `15s`
-- **Maximum buffer (`Duración máxima del búfer`):** `35s`
-- **Initial buffer (`Búfer inicial`):** `5s`
-- **Buffer after rebuffer (`Búfer tras un corte`):** `5s`
-- **Back buffer (`Duración del búfer de retroceso`):** `0s`
-- **Managed memory budget (`Presupuesto de memoria gestionado`):** `ON`
-- **Target buffer size (`Tamaño del búfer objetivo`):** `150 MB (134+16 MB)`
-- **Allow larger target buffer (`Permitir búfer objetivo mayor`):** `OFF`
-- **VOD disk cache (`Caché de disco VOD`):** `OFF`
-- **Custom network (`Red personalizada`):** `ON`
-- **Parallel connections (`Conexiones paralelas`):** `ON`
-- **Connection count (`Número de conexiones`):** `2`
-- **Chunk size (`Tamaño de fragmento`):** `4 MB`
-
-> [!IMPORTANT]
-> **Why 150 MB and 2×4 MB instead of 200 MB / 4×8 MB:** On the 2 GB RAM Xiaomi TV Box S (3rd Gen), Nuvio's safe `MemoryBudget` ceiling is ~174 MB. Raising the target buffer to 200 MB or enabling VOD disk cache triggers long Android Garbage Collector pauses (500–700 ms) and `Davey!` frame drops / visual stutter even when your internet speed is fast. With **150 MB (134+16 MB)** + **2×4 MB** + **VOD disk cache OFF**, ~126 Mbps streams play smoothly with zero stutter.
-
-### Wi-Fi & Speed Notes on This Device
-- **Use a dedicated 5 GHz SSID:** The `aml_w2` Wi-Fi chip can get rejected on combined dual-band/MLO SSIDs and fall back to 2.4 GHz (~60–95 Mbps). Connect the box to a dedicated 5 GHz SSID (WPA2 or compatible WPA2/WPA3) and forget 2.4 GHz networks.
-- **Why speed caps around ~200–300 Mbps even on 1–2 Gbps fiber:** Xiaomi wired the internal Wi-Fi 6 chip over an internal **USB 2.0** bus (480 Mbps theoretical raw ceiling) with 80 MHz channel width (`1200 Mbps` max PHY link). Real-world throughput of **200–290 Mbps** is completely normal for this hardware—and still over double the bitrate needed for heavy 4K HDR Remux playback (~80–130 Mbps).
-- **TorBox (if used):** When you run the speed test from your TorBox account, directly select whichever server gives you the best results.
+</details>
