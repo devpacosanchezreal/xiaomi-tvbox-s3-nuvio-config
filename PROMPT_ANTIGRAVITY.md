@@ -1,8 +1,8 @@
-# Prompts listos para copiar y pegar en Antigravity / Copy-Paste Antigravity Prompts
+# Prompts listos para Antigravity o cualquier otra IA / Copy-Paste Prompts for Antigravity or Any AI
 
 🇪🇸 **Español** | 🇬🇧 [English prompt below](#english-prompt)
 
-Copia todo el bloque siguiente y pégalo en tu sesión de Antigravity:
+Copia todo el bloque siguiente y pégalo en **Antigravity** o en cualquier otro asistente de IA (**Claude Code, Codex, Cursor, Claude**, etc.):
 
 ```text
 Tengo un Xiaomi TV Box S 3rd Gen (modelo MiTV-AFMU0, Android 14, 2 GB de RAM) en mi red local con Depuración por red / ADB activada, y la app Nuvio (com.nuvio.tv) instalada.
@@ -109,7 +109,7 @@ Cuando termines todo:
 <a id="english-prompt"></a>
 ## 🇬🇧 English Prompt
 
-Copy the entire block below and paste it into your Antigravity session:
+Copy the entire block below and paste it into **Antigravity** or any other AI assistant (**Claude Code, Codex, Cursor, Claude**, etc.):
 
 ```text
 I have a Xiaomi TV Box S 3rd Gen (model MiTV-AFMU0, Android 14, 2 GB RAM) on my local network with Network Debugging / ADB enabled, and the Nuvio app (com.nuvio.tv) installed.

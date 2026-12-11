@@ -11,9 +11,10 @@ Configuración completa probada en **Xiaomi TV Box S 3rd Gen** (`MiTV-AFMU0`, An
 
 ## Formas de aplicarlo
 
-### Opción A — Si usas Antigravity (recomendado)
+### Opción A — Usando Antigravity o cualquier otro asistente de IA (recomendado)
 1. Abre [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md).
-2. Copia todo el bloque del prompt y pégalo en tu Antigravity.
+2. Copia todo el bloque del prompt y pégalo en **Antigravity** o en cualquier otro agente/asistente de IA (como **Claude Code, Codex, Cursor, Claude**, etc.).
+   - Si tu agente tiene acceso a terminal, ejecutará los comandos `adb` directamente; si usas un chat sin terminal (como `claude.ai`), te irá dando los comandos exactos paso a paso para copiar y pegar.
 3. Cuando te lo pida, dale la IP local de tu TV Box (con **Depuración por red** activada en *Opciones para desarrolladores*) y acepta el aviso RSA en la tele.
 
 ### Opción B — Mediante script ADB directo
@@ -117,9 +118,10 @@ Full configuration tested on **Xiaomi TV Box S (3rd Gen)** (`MiTV-AFMU0`, Androi
 
 ### How to Apply
 
-#### Option A — Using Antigravity (recommended)
+#### Option A — Using Antigravity or any other AI assistant (recommended)
 1. Open [`PROMPT_ANTIGRAVITY.md`](./PROMPT_ANTIGRAVITY.md) and copy the [English prompt](./PROMPT_ANTIGRAVITY.md#english-prompt).
-2. Paste it into your Antigravity session.
+2. Paste it into **Antigravity** or any other AI agent/assistant (**Claude Code, Codex, Cursor, Claude**, etc.).
+   - Terminal-capable agents run the `adb` commands directly; chat-only assistants (like `claude.ai`) will walk you through the exact commands step by step.
 3. When asked, provide your TV Box local IP (with **Network debugging** enabled in *Developer options*) and accept the RSA prompt on your TV.
 
 #### Option B — Direct ADB Script
